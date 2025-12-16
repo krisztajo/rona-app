@@ -1,0 +1,47 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Appointment {
+  doctorId: String!
+  end: String!
+  id: ID!
+  patientId: String!
+  start: String!
+  status: String!
+}
+
+type AuthResponse {
+  accessToken: String
+  idToken: String
+  message: String
+  success: Boolean!
+}
+
+type Doctor {
+  email: String!
+  id: ID!
+  name: String!
+  specialties: [String!]!
+}
+
+type Mutation {
+  bookAppointment(doctorId: String!, end: String!, patientId: String!, start: String!): Appointment!
+  confirmSignUp(code: String!, username: String!): AuthResponse!
+  createDoctor(email: String!, name: String!, specialties: [String!]!): Doctor!
+  registerPatient(email: String!, name: String!): Patient!
+  signIn(password: String!, username: String!): AuthResponse!
+  signUp(email: String!, name: String, password: String!): AuthResponse!
+}
+
+type Patient {
+  email: String!
+  id: ID!
+  name: String!
+}
+
+type Query {
+  appointmentsByDoctor(doctorId: String!): [Appointment!]!
+  doctors: [Doctor!]!
+  patients: [Patient!]!
+}

@@ -1,0 +1,63 @@
+service: clinic-backend
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: eu-central-1
+  stage: dev
+  lambdaHashingVersion: 20201221
+  environment:
+    DYNAMO_TABLE_DOCTORS: ${self:service}-doctors-${self:provider.stage}
+    DYNAMO_TABLE_APPTS: ${self:service}-appointments-${self:provider.stage}
+
+functions:
+  graphql:
+    handler: dist/lambda.handler
+    events:
+      - httpApi:
+          path: /graphql
+          method: post
+    memorySize: 1024
+    timeout: 15
+    iamRoleStatements:
+      - Effect: "Allow"
+        Action:
+          - dynamodb:Query
+          - dynamodb:GetItem
+          - dynamodb:PutItem
+          - dynamodb:UpdateItem
+        Resource:
+          - arn:aws:dynamodb:${self:provider.region}:*:table/${self:provider.environment.DYNAMO_TABLE_DOCTORS}
+          - arn:aws:dynamodb:${self:provider.region}:*:table/${self:provider.environment.DYNAMO_TABLE_APPTS}
+
+resources:
+  Resources:
+    DoctorsDynamoDBTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.DYNAMO_TABLE_DOCTORS}
+        AttributeDefinitions:
+          - AttributeName: PK
+            AttributeType: S
+        KeySchema:
+          - AttributeName: PK
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+
+    AppointmentsDynamoDBTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.DYNAMO_TABLE_APPTS}
+        AttributeDefinitions:
+          - AttributeName: PK
+            AttributeType: S
+        KeySchema:
+          - AttributeName: PK
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+
+plugins:
+  - serverless-offline
+  - serverless-plugin-typescript
