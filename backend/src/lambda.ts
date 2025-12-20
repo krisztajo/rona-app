@@ -12,7 +12,12 @@ async function bootstrap() {
   if (!cachedHandler) {
     const expressApp = express();
     const app = await NestFactory.create(AppModule, new ExpressAdapter(expressApp));
-    app.enableCors();
+    app.enableCors({
+      origin: '*',
+      methods: 'GET,POST,OPTIONS',
+      credentials: true,
+      allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+    });
     await app.init();
     cachedHandler = serverless(expressApp);
   }

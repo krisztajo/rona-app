@@ -7,6 +7,17 @@ provider:
   runtime: nodejs18.x
   region: eu-central-1
   stage: dev
+  httpApi:
+    cors:
+      allowedOrigins:
+        - '*'
+      allowedHeaders:
+        - Content-Type
+        - Authorization
+      allowedMethods:
+        - GET
+        - POST
+        - OPTIONS
 
 functions:
   graphql:
