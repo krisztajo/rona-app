@@ -11,9 +11,11 @@ import { AuthModule } from './modules/auth/auth.module';
   imports: [
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
-      sortSchema: true,
+      // Lambda-ban a schema fájlt kell használni (code-first generált)
+      // autoSchemaFile nem működik Lambda read-only filesystem-en
+      typePaths: [join(__dirname, '**/*.gql')],
       playground: true,
+      introspection: true,
       context: ({ req }) => ({ req, headers: req?.headers, user: req?.user }),
     }),
     AuthModule,
