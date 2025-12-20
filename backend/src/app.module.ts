@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
+import { DatabaseModule } from './modules/database/database.module';
 import { DoctorModule } from './modules/doctor/doctor.module';
 import { PatientModule } from './modules/patient/patient.module';
 import { AppointmentModule } from './modules/appointment/appointment.module';
@@ -18,6 +19,7 @@ import { AuthModule } from './modules/auth/auth.module';
       introspection: true,
       context: ({ req }) => ({ req, headers: req?.headers, user: req?.user }),
     }),
+    DatabaseModule,
     AuthModule,
     DoctorModule,
     PatientModule,
