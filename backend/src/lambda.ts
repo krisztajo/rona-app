@@ -1,19 +1,20 @@
-import serverless from 'serverless-http';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ExpressAdapter } from '@nestjs/platform-express';
-import * as express from 'express';
+import express from 'express';
+
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const serverless = require('serverless-http');
 
 let cachedHandler: any;
 
 async function bootstrap() {
   if (!cachedHandler) {
-    const server = express();
-    const app = await NestFactory.create(AppModule, new ExpressAdapter(server));
-    app.enableShutdownHooks();
+    const expressApp = express();
+    const app = await NestFactory.create(AppModule, new ExpressAdapter(expressApp));
+    app.enableCors();
     await app.init();
-    const handler = serverless(server);
-    cachedHandler = handler;
+    cachedHandler = serverless(expressApp);
   }
   return cachedHandler;
 }
