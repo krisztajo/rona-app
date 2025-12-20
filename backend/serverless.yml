@@ -37,6 +37,7 @@ provider:
             - !GetAtt PatientsTable.Arn
             - !GetAtt DoctorsTable.Arn
             - !GetAtt AppointmentsTable.Arn
+            - !Sub "${AppointmentsTable.Arn}/index/*"
 
 functions:
   graphql:
