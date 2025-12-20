@@ -28,9 +28,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Serverless plugins
-        run: npm install --save-dev serverless-plugin-typescript serverless-offline
-
       - name: Build project
         run: npm run build
 
